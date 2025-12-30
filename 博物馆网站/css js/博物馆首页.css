@@ -1,0 +1,669 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+    color: #333;
+    background-color: #fff;
+    line-height: 1.6;
+}
+
+/* 全局变量（统一尺寸） */
+:root {
+    --header-height: 60px;
+    --header-padding: 0 30px;
+    --main-color: #A52A2A; /* 福州博物馆主色调（红棕色） */
+    --light-color: #F5F0E6; /* 古风底色 */
+}
+        .virtual-carousel {
+            position: relative;
+            width: 80%;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+        .virtual-list {
+            display: flex;
+            width: 100%;
+            transition: transform 0.5s ease; /* 平滑切换 */
+        }
+        .virtual-item {
+            width: 100%;
+            flex-shrink: 0; /* 禁止收缩，保证单张占满 */
+        }
+        .virtual-item img {
+            width: 100%;
+            height: auto;
+        }
+        /* 虚拟展览箭头样式 */
+        .virtual-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .virtual-arrow.left {
+            left: 10px;
+        }
+        .virtual-arrow.right {
+            right: 10px;
+        }
+        /* 虚拟展览小圆点样式 */
+        .virtual-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+        .virtual-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+        }
+        .virtual-dot.active {
+            background: #2A5C84; /* 主色调 */
+        }
+        /* 馆藏轮播圆点激活样式（补充） */
+        .carousel-dots .dot.active {
+            background: #2A5C84;
+            color: #fff;
+        }
+
+/* 头部导航 */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--header-padding);
+    background-color: rgba(51, 51, 51, 0.7); /* 深灰半透明 */
+    color: #fff;
+    height: var(--header-height);
+    position: relative;
+    z-index: 10;
+}
+
+.header-top .logo img {
+    height: calc(var(--header-height) - 15px); /* logo适配头部高度 */
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #fff;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+.nav-link:hover {
+    color: #F5DEB3; /* 古风浅棕 hover色 */
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+    font-size: 18px;
+}
+.icon {
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.icon:hover {
+    color: #F5DEB3;
+}
+
+
+/* Banner轮播区 */
+.banner {
+    width: 800px; 
+  max-width: 1440px; 
+  margin: 0 auto; 
+}
+.banner img {
+  width: 100%; 
+  height: auto; 
+  display: block; 
+}
+/* Banner左右箭头（匹配截图的左右切换） */
+.banner .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 60px;
+    background-color: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+}
+.banner .arrow.left { left: 0; }
+.banner .arrow.right { right: 0; }
+
+
+/* 内容卡片区（预约/新闻/动态等模块） */
+/* 重置默认样式 */
+
+
+/* 外层容器：保持列布局 */
+.content-blocks {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 列容器：保持垂直排列 */
+.blocks-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 单独设置每个卡片的尺寸（对应原图中每个卡片的实际大小） */
+/* 左列卡片 */
+/* 预约卡片（左列上） */
+.blocks-column:nth-child(1) .content-card1 {
+    width: 320px;
+    height: 300px;
+}
+/* 新闻卡片（左列下） */
+.blocks-column:nth-child(1) .content-card2 {
+    width: 320px;
+    height: 220px;
+}
+
+/* 中列卡片 */
+/* 动态卡片（中列上） */
+.blocks-column:nth-child(2) .content-card1 {
+    width: 350px;
+    height: 380px;
+}
+/* 陈展卡片（中列下） */
+.blocks-column:nth-child(2) .content-card2 {
+    width: 350px;
+    height: 140px;
+}
+
+/* 右列卡片 */
+/* 社教卡片（右列上） */
+.blocks-column:nth-child(3) .content-card1 {
+    width: 300px;
+    height: 180px;
+}
+/* 志愿卡片（右列下） */
+.blocks-column:nth-child(3) .content-card2 {
+    width: 300px;
+    height: 340px;
+}
+
+/* 卡片通用样式（保留圆角、定位等） */
+.content-card1, .content-card2 {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 图片适配 */
+.content-card1 img, .content-card2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 标题位置（保持原有逻辑） */
+.content-card1 .card-title {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    z-index: 1;
+}
+.content-card2 .card-title {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    z-index: 1;
+}
+
+/* 按钮样式（保持原有） */
+.card-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    padding: 6px 16px;
+    border: none;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 1;
+}
+.card-btn.blue {
+    background-color: #4a90e2;
+}
+.card-btn.red {
+    background-color: #e54d42;
+}
+
+/* 渐变遮罩（保持原有） */
+.content-card1::after, .content-card2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(to top, rgba(255,255,255,0.9), rgba(255,255,255,0));
+}
+/* 板块容器：控制整体间距 */
+.museum-news {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* 板块标题：匹配图中样式 */
+.section-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+}
+
+/* 标签栏：水平排列 */
+.news-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+/* 标签按钮：默认+激活样式 */
+.tab-btn {
+    padding: 8px 20px;
+    border: none;
+    background-color: #f5f5f5;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.tab-btn.active {
+    background-color: #4a90e2; /* 匹配图中蓝色激活态 */
+    color: #fff;
+}
+.tab-btn:hover:not(.active) {
+    background-color: #eee;
+}
+
+/* 新闻列表：垂直排列+间距 */
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* 新闻项：水平排版日期+标题 */
+.news-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed #eee; /* 虚线分隔 */
+}
+.news-date {
+    font-size: 14px;
+    color: #999;
+    min-width: 100px; /* 固定日期宽度，对齐标题 */
+}
+.news-headline {
+    font-size: 15px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* 标题超出省略 */
+    flex: 1;
+}
+
+/* 查看更多按钮：匹配图中样式 */
+.view-more-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 30px;
+    border: none;
+    background-color: #f5f5f5;
+    border-radius: 25px;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.view-more-btn:hover {
+    background-color: #eee;
+}
+/* 必看馆藏区 */
+
+.must-see-collections {
+  background-color: #c26a4f; 
+  border: 2px solid #f5e1a6; 
+  border-radius: 4px;
+}
+
+/* 容器：控制内容居中 & 布局 */
+.collections-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 标题：带图标+样式 */
+.section-title.with-icon {
+  color: #fff; /* 白色文字 */
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 20px;
+ 
+}
+.section-title.with-icon::before {
+  content: "♦"; 
+  margin-right: 8px;
+  color: #f5e1a6;
+}
+
+/* 内容区域：左右分栏（左侧轮播+右侧信息） */
+.collections-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+}
+
+/* 左侧轮播区域 */
+.collections-left {
+  flex: 0 0 40%; /* 占比自适应 */
+  text-align: center;
+}
+.collection-carousel {
+  position: relative;
+  
+}
+/* 轮播图片 */
+.carousel-image.vase-img img {
+  width: 150px; /* 匹配图中花瓶大小 */
+  height: 370px;
+  margin-bottom: 10px;
+}
+/* 轮播箭头 */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+.carousel-arrow.left {
+  left: 10px;
+}
+.carousel-arrow.right {
+  right: 10px;
+}
+/* 轮播圆点 */
+.carousel-dots {
+  margin-top: 10px;
+}
+.carousel-dots .dot {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  margin: 0 5px;
+  color: #fff;
+  cursor: pointer;
+}
+.carousel-dots .dot.active {
+  background-color: #f5e1a6; /* 选中态背景 */
+  color: #c26a4f;
+  border-radius: 2px;
+}
+
+/* 右侧信息区域 */
+.collections-right {
+  flex: 2; /* 占比大于左侧 */
+  color: #fff;
+}
+.collection-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.collection-description {
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+/* 了解更多按钮 */
+.learn-more-btn {
+  padding: 8px 20px;
+  background-color: #e0e0e0;
+  color: #333;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+/* 虚拟展览区 */
+ /* 虚拟展览轮播容器 */
+.virtual-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+/* 轮播内容列表 - 横向排列 */
+.virtual-list {
+  display: flex;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+/* 轮播项 - 占满容器宽度 */
+.virtual-item {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+/* 轮播图片自适应 */
+.virtual-item img {
+  width: 100%;
+  height: 350px;
+  display: block;
+}
+
+/* 轮播箭头样式 */
+.virtual-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  font-size: 18px;
+}
+
+/* 左右箭头定位 */
+.virtual-arrow.left {
+  left: 15px;
+}
+
+.virtual-arrow.right {
+  right: 15px;
+}
+
+/* 轮播指示器容器 */
+.virtual-indicators {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+/* 指示器小圆点 */
+.virtual-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #ddd;
+  cursor: pointer;
+}
+
+/* 激活状态的指示器 */
+.virtual-dot.active {
+  background-color: #007bff;
+}
+/* 页脚区 */
+.footer {
+    background-color: #333;
+    color: #fff;
+    padding: 40px 30px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-logo img {
+    height: 60px;
+}
+
+.footer-social, .footer-contact {
+    font-size: 14px;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.footer-column h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+.footer-column a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 8px;
+    transition: color 0.3s ease;
+}
+.footer-column a:hover {
+    color: #F5DEB3;
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 12px;
+    color: #ccc;
+    padding-top: 20px;
+    border-top: 1px solid #555;
+}
+
+
+/* 响应式适配 */
+@media (max-width: 1200px) {
+    .content-blocks {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+    .collections-content {
+        flex-direction: column;
+    }
+    .collections-left, .collections-right {
+        width: 100%;
+    }
+    .footer-links {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+    }
+    .nav-menu {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    .banner {
+        height: 250px;
+    }
+    .content-blocks {
+        padding: 0 15px;
+    }
+    .virtual-list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
